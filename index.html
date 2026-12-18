@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator Studio DAILY QUEEN — สตูดิโอสร้างคอนเทนต์ 6 ช่อง วิเคราะห์สถิติ & แผนเกษียณ 33.48 ล้าน</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Prompt & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Chart.js for Economic & Financial Charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- html2canvas & jsPDF for Crisp Thai PDF Generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#F7F2E7',
+              200: '#EDE3D0',
+            },
+            studio: {
+              purple: '#7C3AED',
+              purpleDark: '#5B21B6',
+              purpleLight: '#A78BFA',
+              purpleSoft: '#F3E8FF',
+              black: '#111115',
+              charcoal: '#1A1824',
+              indigo: '#1E1B4B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-cream-50 text-studio-black selection:bg-purple-200 selection:text-studio-indigo">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-cream-200 shadow-xs no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+
+      <!-- Brand Identity & 4 Top-Level Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div onclick="backToStudioOverview()" class="cursor-pointer flex items-center gap-3 group">
+          <!-- Custom Chibi DAILY QUEEN Avatar -->
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-200 via-lavender-100 to-amber-100 p-0.5 flex items-center justify-center cute-3d-icon group-hover:scale-105 transition-transform relative border-2 border-purple-300">
+            <img src="assets/mascot.jpg" alt="DAILY QUEEN Mascot" class="w-full h-full object-cover object-top rounded-[13px]" />
+            <span class="absolute -top-1.5 -right-1.5 text-xs cute-twinkle">🌙</span>
+          </div>
+          <div>
+            <h1 class="font-extrabold text-lg sm:text-xl text-studio-indigo tracking-tight leading-tight flex items-center gap-1.5">
+              <span>Creator Studio</span>
+              <span class="bg-gradient-to-r from-studio-indigo via-purple-600 to-violet-500 bg-clip-text text-transparent">DAILY QUEEN</span>
+              <span class="text-sm">🌙</span>
+            </h1>
+            <p class="text-[11px] text-zinc-500">✦ สตูดิโอ 6 ช่อง • 🦋 พร้อมโพสต์ • สถิติ PDF • แผนเกษียณ 33.48M</p>
+          </div>
+        </div>
+
+        <!-- 5 Primary Tabs (Mobile-Friendly Horizontal Scroll) -->
+        <nav class="mobile-scroll-nav flex items-center bg-cream-100 p-1.5 rounded-2xl border border-cream-200 gap-1 max-w-full">
+          <button
+            id="tabBtnStudio"
+            onclick="setMainTab('studio')"
+            class="px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5"
+          >
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>สตูดิโอ</span>
+          </button>
+          <button
+            id="tabBtnImageStudio"
+            onclick="setMainTab('image_studio')"
+            class="px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5"
+          >
+            <i data-lucide="palette" class="w-3.5 h-3.5"></i>
+            <span>สร้าง & แต่งภาพ</span>
+          </button>
+          <button
+            id="tabBtnPublish"
+            onclick="setMainTab('publish')"
+            class="px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5"
+          >
+            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            <span>พร้อมโพสต์เผยแพร่</span>
+          </button>
+          <button
+            id="tabBtnAnalytics"
+            onclick="setMainTab('analytics')"
+            class="px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5"
+          >
+            <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+            <span>สถิติ & PDF</span>
+          </button>
+          <button
+            id="tabBtnRetirement"
+            onclick="setMainTab('retirement')"
+            class="px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5"
+          >
+            <i data-lucide="piggy-bank" class="w-3.5 h-3.5"></i>
+            <span>แผนเกษียณ 33.48M</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Global Search, Save, Cloud Sync, Backup/Restore & Account -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 w-full xl:w-auto xl:justify-end">
+        <div class="relative flex-1 min-w-[160px] sm:max-w-xs">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400"></i>
+          <input
+            type="text"
+            id="globalSearchInput"
+            oninput="handleSearch(this.value)"
+            placeholder="ค้นหาชื่อเรื่อง, แคปชั่น, ตัวละคร, ฉากหลัง, บทพูด, เนื้อเพลง..."
+            class="w-full pl-10 pr-9 py-2 bg-cream-50 border border-cream-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-studio-purple/30 focus:border-studio-purple transition-all"
+          />
+          <button
+            id="clearSearchBtn"
+            onclick="clearSearch()"
+            title="ล้างคำค้นหา"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 text-xs"
+          >
+            <i data-lucide="x-circle" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Zoom In / Out + Expand / Shrink Screen Controls -->
+        <div class="inline-flex items-center bg-cream-100 border border-cream-200 rounded-xl p-0.5 gap-0.5">
+          <button
+            type="button"
+            onclick="adjustUiZoom(-1)"
+            title="ย่อตัวอักษร / หน้าจอ"
+            class="px-2 py-1.5 rounded-lg hover:bg-white text-xs font-extrabold text-studio-indigo"
+          >A−</button>
+          <button
+            type="button"
+            id="uiZoomResetBtn"
+            onclick="resetUiZoom()"
+            title="รีเซ็ตขนาดมาตรฐาน"
+            class="px-1.5 py-1.5 rounded-lg hover:bg-white text-[11px] font-bold text-studio-purple min-w-[42px]"
+          >100%</button>
+          <button
+            type="button"
+            onclick="adjustUiZoom(1)"
+            title="ขยายตัวอักษร / หน้าจอ"
+            class="px-2 py-1.5 rounded-lg hover:bg-white text-xs font-extrabold text-studio-indigo"
+          >A+</button>
+          <button
+            type="button"
+            id="wideModeToggleBtn"
+            onclick="toggleWideScreenMode()"
+            title="ขยายเต็มจอ / ย่อจอกลับ"
+            class="px-2 py-1.5 rounded-lg hover:bg-white text-xs font-bold text-studio-indigo border-l border-cream-200"
+          >
+            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <button
+          id="globalSaveBtn"
+          onclick="saveAllChangesNow()"
+          title="บันทึกการแก้ไขทั้งหมด (Ctrl+S)"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-extrabold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-xs transition-all whitespace-nowrap"
+        >
+          <i data-lucide="save" class="w-3.5 h-3.5"></i>
+          <span id="globalSaveBtnText">บันทึก</span>
+        </button>
+
+        <button
+          onclick="exportBackupJSON()"
+          title="สำรองข้อมูลทั้งหมดเป็นไฟล์ JSON"
+          class="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-semibold text-zinc-700 hover:text-studio-purple bg-cream-100 hover:bg-purple-50 border border-cream-200 rounded-xl transition-colors whitespace-nowrap"
+        >
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span class="hidden md:inline">สำรอง</span>
+        </button>
+
+        <label
+          title="นำเข้าข้อมูลจากไฟล์ JSON"
+          class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-2 text-xs font-semibold text-zinc-700 hover:text-studio-purple bg-cream-100 hover:bg-purple-50 border border-cream-200 rounded-xl transition-colors whitespace-nowrap"
+        >
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+          <span class="hidden md:inline">นำเข้า</span>
+          <input type="file" id="importBackupInput" accept="application/json" onchange="importBackupJSON(event)" class="hidden" />
+        </label>
+
+        <button
+          id="cloudSyncStatusBtn"
+          onclick="openCloudSyncModal()"
+          title="ซิงก์ข้อมูลข้ามทุกอุปกรณ์ (โน้ตบุ๊ก / มือถือ / แท็บเล็ต)"
+          class="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-bold text-studio-indigo hover:text-studio-purple bg-purple-50 hover:bg-purple-100 border border-purple-200 rounded-xl transition-colors whitespace-nowrap"
+        >
+          <i data-lucide="cloud" class="w-3.5 h-3.5 text-studio-purple"></i>
+          <span id="cloudSyncStatusText" class="hidden sm:inline">คลาวด์</span>
+        </button>
+
+        <button
+          id="memberManagerBtn"
+          onclick="openMemberManagerModal()"
+          title="จัดการสมาชิก & รหัสผ่าน (เฉพาะเจ้าของ)"
+          class="hidden inline-flex items-center gap-1 px-2.5 py-2 text-xs font-bold text-studio-indigo hover:text-studio-purple bg-purple-50 hover:bg-purple-100 border border-purple-200 rounded-xl transition-colors whitespace-nowrap"
+        >
+          <i data-lucide="users" class="w-3.5 h-3.5 text-studio-purple"></i>
+          <span class="hidden md:inline">สมาชิก</span>
+        </button>
+
+        <button
+          id="memberChangePinBtn"
+          onclick="openMemberChangePinModal()"
+          title="เปลี่ยนรหัสผ่านของฉัน"
+          class="hidden inline-flex items-center gap-1 px-2.5 py-2 text-xs font-bold text-studio-indigo hover:text-studio-purple bg-purple-50 hover:bg-purple-100 border border-purple-200 rounded-xl transition-colors whitespace-nowrap"
+        >
+          <i data-lucide="key-round" class="w-3.5 h-3.5 text-studio-purple"></i>
+          <span class="hidden md:inline">เปลี่ยนรหัส</span>
+        </button>
+
+        <button
+          id="resetDataBtn"
+          onclick="openResetModal()"
+          title="คืนค่าข้อมูลตัวอย่างเริ่มต้น"
+          class="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-semibold text-zinc-700 hover:text-rose-600 bg-cream-100 hover:bg-rose-50 border border-cream-200 rounded-xl transition-colors whitespace-nowrap"
+        >
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">รีเซ็ต</span>
+        </button>
+
+        <button
+          id="logoutBtn"
+          onclick="handleLogoutClick()"
+          title="ออกจากระบบ"
+          class="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-bold text-rose-700 hover:bg-rose-50 bg-white border border-rose-200 rounded-xl transition-colors whitespace-nowrap"
+        >
+          <span id="currentUserBadge" class="hidden sm:inline text-[11px] font-extrabold text-studio-indigo mr-0.5">👑</span>
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          <span class="hidden lg:inline">ออก</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dynamic Root Container -->
+  <main id="appRoot" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 pb-24">
+    <!-- Rendered dynamically by app.js -->
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="border-t border-cream-200 bg-white/80 py-4 px-4 sm:px-6 text-center text-xs text-zinc-500 no-print">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p class="font-medium text-studio-indigo">
+        Creator Studio DAILY QUEEN — สตูดิโอคอนเทนต์ 6 ช่อง • ข้อมูลบันทึกอัตโนมัติในเบราว์เซอร์ (LocalStorage + IndexedDB)
+      </p>
+      <p class="text-[11px] text-zinc-400">
+        แนะนำกดปุ่ม "สำรอง" เป็นระยะเพื่อเก็บไฟล์สำรองข้อมูลของคุณไว้ในเครื่อง
+      </p>
+    </div>
+  </footer>
+
+  <!-- Floating Multi-Select Smart Copy Bar -->
+  <div id="floatingCopyBar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[96%] max-w-5xl bg-studio-black/95 backdrop-blur-md text-white px-4 py-3.5 rounded-2xl shadow-2xl border border-purple-400/40 transition-all no-print">
+    <div class="flex flex-col lg:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3 w-full lg:w-auto justify-between lg:justify-start">
+        <div class="flex items-center gap-2">
+          <span id="selectedCountBadge" class="w-7 h-7 rounded-lg bg-studio-purple text-white font-bold text-xs flex items-center justify-center">0</span>
+          <span class="text-sm font-medium">ฉากที่เลือกไว้</span>
+        </div>
+        <button onclick="clearSceneSelection()" class="text-xs text-zinc-400 hover:text-white underline">
+          ยกเลิกทั้งหมด
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto justify-end">
+        <button
+          onclick="batchCopySelected('prompt_9_16_full')"
+          class="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-gradient-to-r from-fuchsia-600 to-purple-600 hover:opacity-90 text-white text-xs font-semibold rounded-xl transition-all active:scale-95 shadow-sm"
+        >
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>ก๊อป 9:16 + ตัวละคร & ฉาก</span>
+        </button>
+
+        <button
+          onclick="batchCopySelected('prompt_16_9_full')"
+          class="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-gradient-to-r from-indigo-600 to-blue-600 hover:opacity-90 text-white text-xs font-semibold rounded-xl transition-all active:scale-95 shadow-sm"
+        >
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>ก๊อป 16:9 + ตัวละคร & ฉาก</span>
+        </button>
+
+        <button
+          onclick="batchCopySelected('prompt_9_16')"
+          class="inline-flex items-center justify-center gap-1 px-2.5 py-2 bg-fuchsia-950/90 hover:bg-fuchsia-900 border border-fuchsia-500/40 text-fuchsia-200 text-xs font-medium rounded-xl transition-all"
+        >
+          <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+          <span>เฉพาะ 9:16</span>
+        </button>
+
+        <button
+          onclick="batchCopySelected('prompt_16_9')"
+          class="inline-flex items-center justify-center gap-1 px-2.5 py-2 bg-indigo-950/90 hover:bg-indigo-900 border border-indigo-500/40 text-indigo-200 text-xs font-medium rounded-xl transition-all"
+        >
+          <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
+          <span>เฉพาะ 16:9</span>
+        </button>
+
+        <button
+          onclick="batchCopySelected('dialogue')"
+          class="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-cream-100 hover:bg-white text-studio-black text-xs font-semibold rounded-xl transition-all active:scale-95"
+        >
+          <i data-lucide="message-square" class="w-3.5 h-3.5 text-studio-purple"></i>
+          <span id="batchDialogueBtnText">ก๊อปบทพูด</span>
+        </button>
+
+        <button
+          onclick="batchCopySelected('all')"
+          class="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-white text-xs font-medium rounded-xl transition-all active:scale-95"
+        >
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span>ก๊อปรวมทั้งหมด</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Create New Project / Episode -->
+  <div id="newProjectModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-cream-200 max-h-[92vh] overflow-y-auto modal-card-anim">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold text-lg text-studio-indigo flex items-center gap-2">
+          <i data-lucide="folder-plus" class="w-5 h-5 text-studio-purple"></i>
+          <span>สร้างโปรเจกต์ / ตอนใหม่</span>
+        </h3>
+        <button onclick="closeNewProjectModal()" class="text-zinc-400 hover:text-zinc-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleCreateProject(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-zinc-600 mb-1">หมวดหมู่ (6 ช่องหลัก)</label>
+          <select id="newProjectCategory" onchange="toggleCategorySubFieldsInModal()" class="w-full px-3.5 py-2.5 bg-cream-50 border border-cream-200 rounded-xl text-sm focus:outline-none focus:border-studio-purple">
+            <!-- Populated by JS -->
+          </select>
+        </div>
+
+        <!-- Sub-format field when Writing & E-book is selected -->
+        <div id="ebookSubTypeModalField" class="hidden space-y-3 bg-indigo-50/80 p-3.5 rounded-xl border border-indigo-200">
+          <div>
+            <label class="block text-xs font-semibold text-indigo-900 mb-1">ประเภทงานเขียน (งานเขียน & อีบุ๊ก)</label>
+            <select id="newProjectEbookType" class="w-full px-3 py-2 bg-white border border-indigo-200 rounded-xl text-xs font-medium text-indigo-950 focus:outline-none focus:border-indigo-500">
+              <option value="อีบุ๊กความรู้/แพลนเนอร์">อีบุ๊กความรู้ / แพลนเนอร์ (E-book)</option>
+              <option value="นิยาย/เรื่องสั้น">นิยาย / เรื่องสั้น (Fiction)</option>
+              <option value="บทความ/คอลัมน์">บทความ / คอลัมน์ (Article)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-indigo-900 mb-1">กลุ่มผู้อ่าน & โทนภาษา</label>
+            <input
+              type="text"
+              id="newProjectEbookAudience"
+              placeholder="เช่น วัยทำงาน 25-35 ปี • อ่านง่าย เป็นกันเอง"
+              class="w-full px-3 py-2 bg-white border border-indigo-200 rounded-xl text-xs text-zinc-800 focus:outline-none focus:border-indigo-500"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-indigo-900 mb-1">ช่องทางเผยแพร่ / วางขาย</label>
+            <input
+              type="text"
+              id="newProjectEbookPlatform"
+              placeholder="เช่น MEB, Ookbee, Gumroad, ขายไฟล์ PDF ตรง"
+              class="w-full px-3 py-2 bg-white border border-indigo-200 rounded-xl text-xs text-zinc-800 focus:outline-none focus:border-indigo-500"
+            />
+          </div>
+        </div>
+
+        <!-- Sub-format field when Short Film & Daily Stories is selected -->
+        <div id="shortFilmSubTypeModalField" class="hidden space-y-3 bg-purple-50/80 p-3.5 rounded-xl border border-purple-200">
+          <div>
+            <label class="block text-xs font-semibold text-purple-900 mb-1">รูปแบบงานย่อย (หนังสั้น / เรื่องเล่าประจำวัน)</label>
+            <select id="newProjectShortFilmType" class="w-full px-3 py-2 bg-white border border-purple-200 rounded-xl text-xs font-medium text-purple-950 focus:outline-none focus:border-studio-purple">
+              <option value="หนังสั้นดราม่า/อบอุ่น">หนังสั้นดราม่า / อบอุ่นหัวใจ (Short Film)</option>
+              <option value="เรื่องเล่าประจำวัน">เรื่องเล่าประจำวัน / บันทึกชีวิต (Daily Story)</option>
+              <option value="เรื่องสั้นหักมุม/ข้อคิด">เรื่องสั้นหักมุม / ข้อคิดชีวิต</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-purple-900 mb-1">บรรยากาศ & โทนอารมณ์</label>
+            <input
+              type="text"
+              id="newProjectShortFilmMood"
+              placeholder="เช่น อบอุ่น คิดถึงบ้าน สบายๆ เหมือนเพื่อนคุยกัน"
+              class="w-full px-3 py-2 bg-white border border-purple-200 rounded-xl text-xs text-zinc-800 focus:outline-none focus:border-studio-purple"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-purple-900 mb-1">แก่นเรื่อง / สิ่งที่อยากสื่อ</label>
+            <input
+              type="text"
+              id="newProjectShortFilmTheme"
+              placeholder="เช่น กำลังใจเล็กๆ ในวันที่เหนื่อยล้า"
+              class="w-full px-3 py-2 bg-white border border-purple-200 rounded-xl text-xs text-zinc-800 focus:outline-none focus:border-studio-purple"
+            />
+          </div>
+        </div>
+
+        <!-- Sub-format field when Tales & Kids Songs is selected -->
+        <div id="storySubTypeModalField" class="hidden space-y-3 bg-amber-50/80 p-3.5 rounded-xl border border-amber-200">
+          <div>
+            <label class="block text-xs font-semibold text-amber-900 mb-1">ประเภทงานย่อย (นิทาน / เพลงเด็ก / กล่อมเด็ก)</label>
+            <select id="newProjectStoryType" class="w-full px-3 py-2 bg-white border border-amber-200 rounded-xl text-xs font-medium text-amber-950 focus:outline-none focus:border-amber-500">
+              <option value="นิทานเล่าเรื่อง">นิทานเล่าเรื่อง (Storytelling)</option>
+              <option value="เพลงเด็กสนุกสนาน">เพลงเด็ก / เพลงสอนคำศัพท์ (Kids Song)</option>
+              <option value="เพลงกล่อมเด็ก">เพลงกล่อมเด็ก (Lullaby)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-amber-900 mb-1">กลุ่มวัย & โทนอารมณ์</label>
+            <input
+              type="text"
+              id="newProjectStoryAgeMood"
+              placeholder="เช่น 0-2 ขวบ • โทนนุ่มนวล กล่อมนอน"
+              class="w-full px-3 py-2 bg-white border border-amber-200 rounded-xl text-xs text-zinc-800 focus:outline-none focus:border-amber-500"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-amber-900 mb-1">ข้อคิด / ทักษะที่เด็กได้รับ</label>
+            <input
+              type="text"
+              id="newProjectStoryMoral"
+              placeholder="เช่น ฝึกการเข้านอนตรงเวลา ความเอื้อเฟื้อ"
+              class="w-full px-3 py-2 bg-white border border-amber-200 rounded-xl text-xs text-zinc-800 focus:outline-none focus:border-amber-500"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-600 mb-1">ชื่อเรื่อง / ชื่อโปรเจกต์</label>
+          <input
+            type="text"
+            id="newProjectTitle"
+            required
+            placeholder="เช่น ร้านชำสุดท้ายปลายซอย, เช้าวันฝนพรำกับกาแฟแก้วเดิม, กล่อมเจ้าตัวน้อย..."
+            class="w-full px-3.5 py-2.5 bg-cream-50 border border-cream-200 rounded-xl text-sm focus:outline-none focus:border-studio-purple"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-600 mb-1">ตอนที่ / รายละเอียดย่อย</label>
+          <input
+            type="text"
+            id="newProjectEpisode"
+            placeholder="เช่น ตอนที่ 1, EP.05, เวอร์ชันกล่อมนอน..."
+            class="w-full px-3.5 py-2.5 bg-cream-50 border border-cream-200 rounded-xl text-sm focus:outline-none focus:border-studio-purple"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-studio-indigo mb-1">🎯 Skills / เทคนิคการทำคลิปนี้</label>
+          <input
+            type="text"
+            id="newProjectSkills"
+            placeholder="เช่น Hook 3 วิ, ตัดต่อ CapCut, พากย์เสียง, เจนภาพ AI, คุมโทน 35mm..."
+            class="w-full px-3.5 py-2.5 bg-purple-50/50 border border-purple-200 rounded-xl text-sm focus:outline-none focus:border-studio-purple"
+          />
+          <div class="flex flex-wrap gap-1 mt-1.5">
+            <button type="button" onclick="appendSkillTagToInput('newProjectSkills', 'Hook 3 วิ')" class="px-2 py-0.5 rounded-full bg-cream-100 hover:bg-purple-100 text-[10px] font-bold text-studio-indigo">+ Hook 3 วิ</button>
+            <button type="button" onclick="appendSkillTagToInput('newProjectSkills', 'ตัดต่อ CapCut')" class="px-2 py-0.5 rounded-full bg-cream-100 hover:bg-purple-100 text-[10px] font-bold text-studio-indigo">+ ตัดต่อ CapCut</button>
+            <button type="button" onclick="appendSkillTagToInput('newProjectSkills', 'พากย์เสียง')" class="px-2 py-0.5 rounded-full bg-cream-100 hover:bg-purple-100 text-[10px] font-bold text-studio-indigo">+ พากย์เสียง</button>
+            <button type="button" onclick="appendSkillTagToInput('newProjectSkills', 'เจนภาพ AI')" class="px-2 py-0.5 rounded-full bg-cream-100 hover:bg-purple-100 text-[10px] font-bold text-studio-indigo">+ เจนภาพ AI</button>
+            <button type="button" onclick="appendSkillTagToInput('newProjectSkills', 'เล่าเรื่องฮีลใจ')" class="px-2 py-0.5 rounded-full bg-cream-100 hover:bg-purple-100 text-[10px] font-bold text-studio-indigo">+ เล่าเรื่องฮีลใจ</button>
+            <button type="button" onclick="appendSkillTagToInput('newProjectSkills', 'ทำเพลง/MV')" class="px-2 py-0.5 rounded-full bg-cream-100 hover:bg-purple-100 text-[10px] font-bold text-studio-indigo">+ ทำเพลง/MV</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeNewProjectModal()" class="px-4 py-2 text-xs font-medium text-zinc-600 hover:bg-cream-100 rounded-xl">
+            ยกเลิก
+          </button>
+          <button type="submit" class="px-5 py-2 bg-studio-purple hover:bg-purple-700 text-white text-xs font-semibold rounded-xl shadow-sm">
+            สร้างโปรเจกต์
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Scene with Dual 9:16 & 16:9 Auto Generator -->
+  <div id="newSceneModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-cream-200 max-h-[90vh] overflow-y-auto modal-card-anim">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold text-lg text-studio-indigo flex items-center gap-2">
+          <i data-lucide="film" class="w-5 h-5 text-studio-purple"></i>
+          <span>เพิ่มฉากใหม่ (สร้าง Prompt 9:16 & 16:9 อัตโนมัติ)</span>
+        </h3>
+        <button onclick="closeNewSceneModal()" class="text-zinc-400 hover:text-zinc-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleCreateScene(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-zinc-600 mb-1">ชื่อฉาก / ลำดับฉาก</label>
+          <input
+            type="text"
+            id="newSceneTitle"
+            required
+            class="w-full px-3.5 py-2.5 bg-cream-50 border border-cream-200 rounded-xl text-sm focus:outline-none focus:border-studio-purple"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-purple-50/60 p-3 rounded-xl border border-purple-200">
+          <div>
+            <label class="block text-[11px] font-bold text-studio-indigo mb-1">เลือกฉากหลังหลัก (Location)</label>
+            <select id="newSceneLocationSelect" class="w-full px-3 py-2 bg-white border border-purple-200 rounded-xl text-xs focus:outline-none focus:border-studio-purple">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-studio-indigo mb-1">เลือกตัวละครในฉากนี้</label>
+            <div id="newSceneCharsCheckboxes" class="flex flex-wrap gap-1.5 pt-1">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-600 mb-1">คำสั่งท่าทาง / มุมกล้องในฉากนี้ (ระบบจะแยก 9:16 และ 16:9 ให้ทันที)</label>
+          <textarea
+            id="newSceneBasePrompt"
+            rows="3"
+            placeholder="พิมพ์ท่าทางตัวละครหรือมุมกล้อง เช่น medium shot walking slowly, warm golden light..."
+            class="w-full px-3.5 py-2.5 bg-cream-50 border border-cream-200 rounded-xl font-mono text-xs focus:outline-none focus:border-studio-purple"
+          ></textarea>
+        </div>
+
+        <div>
+          <label id="newSceneDialogueLabel" class="block text-xs font-semibold text-zinc-600 mb-1">บทพูด / คำบรรยาย</label>
+          <textarea
+            id="newSceneDialogue"
+            rows="3"
+            placeholder="ใส่บทพูด เสียงพากย์ หรือท่อนเพลงอ้างอิง..."
+            class="w-full px-3.5 py-2.5 bg-cream-50 border border-cream-200 rounded-xl text-sm focus:outline-none focus:border-studio-purple"
+          ></textarea>
+        </div>
+
+        <div id="newSceneSongLyricsWrapper" class="hidden">
+          <label class="block text-xs font-semibold text-amber-900 mb-1">เนื้อเพลงเด็ก / คำร้องกล่อมนอน (ถ้ามี)</label>
+          <textarea
+            id="newSceneSongLyrics"
+            rows="2"
+            placeholder="ใส่เนื้อร้องเพลงเด็กหรือเพลงกล่อมเด็กในฉากนี้..."
+            class="w-full px-3.5 py-2.5 bg-amber-50 border border-amber-200 rounded-xl text-sm focus:outline-none focus:border-amber-500"
+          ></textarea>
+        </div>
+
+        <div id="newSceneExtraNoteWrapper" class="hidden">
+          <label class="block text-xs font-semibold text-emerald-900 mb-1">โน้ตจุดขาย / พร็อพ / แฮชแท็ก / ปักตะกร้า</label>
+          <input
+            type="text"
+            id="newSceneExtraNote"
+            placeholder="เช่น จุดขายเด่น, โปรโมชั่น, แฮชแท็ก, ลิงก์ตะกร้า..."
+            class="w-full px-3.5 py-2.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs focus:outline-none focus:border-emerald-500"
+          />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeNewSceneModal()" class="px-4 py-2 text-xs font-medium text-zinc-600 hover:bg-cream-100 rounded-xl">
+            ยกเลิก
+          </button>
+          <button type="submit" class="px-5 py-2 bg-studio-purple hover:bg-purple-700 text-white text-xs font-semibold rounded-xl shadow-sm">
+            เพิ่มฉาก (9:16 + 16:9)
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Generic Confirmation Dialog (Delete Project / Scene) -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-cream-200 text-center modal-card-anim">
+      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 mx-auto flex items-center justify-center text-xl mb-3">
+        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+      </div>
+      <h3 id="confirmModalTitle" class="font-bold text-base text-studio-indigo mb-1">ยืนยันการลบ?</h3>
+      <p id="confirmModalMessage" class="text-xs text-zinc-500 mb-5">การลบนี้ไม่สามารถย้อนกลับได้</p>
+      <div class="flex items-center justify-center gap-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 text-xs font-medium text-zinc-600 bg-cream-100 hover:bg-cream-200 rounded-xl">
+          ยกเลิก
+        </button>
+        <button id="confirmModalActionBtn" onclick="executeConfirmAction()" class="px-4 py-2 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-xl">
+          ยืนยันการลบ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Unsaved Changes Guard -->
+  <div id="unsavedGuardModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-amber-300 text-center modal-card-anim">
+      <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 mx-auto flex items-center justify-center mb-3">
+        <i data-lucide="alert-circle" class="w-7 h-7"></i>
+      </div>
+      <h3 class="font-extrabold text-lg text-studio-indigo mb-1.5">คุณมีการแก้ไขที่ยังไม่ได้บันทึก!</h3>
+      <p class="text-xs sm:text-sm text-zinc-600 mb-5 leading-relaxed">
+        ระบบป้องกันไม่ให้ออกจากหน้านี้จนกว่าคุณจะกด <strong>"บันทึกการแก้ไข"</strong> ก่อน เพื่อไม่ให้ข้อมูลของคุณตกหล่นครับ
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+        <button
+          type="button"
+          onclick="closeUnsavedGuardModal()"
+          class="w-full sm:w-auto px-4 py-2.5 text-xs font-bold text-zinc-700 bg-cream-100 hover:bg-cream-200 rounded-xl transition-colors"
+        >
+          อยู่หน้านี้ต่อ
+        </button>
+        <button
+          type="button"
+          onclick="saveAndProceedPendingNavigation()"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 text-xs font-extrabold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-sm transition-colors"
+        >
+          <i data-lucide="save" class="w-4 h-4"></i>
+          <span>บันทึกการแก้ไขแล้วไปต่อ</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Reset Demo Data Confirmation -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-cream-200 text-center modal-card-anim">
+      <div class="w-12 h-12 rounded-2xl bg-purple-100 text-studio-purple mx-auto flex items-center justify-center text-xl mb-3">
+        <i data-lucide="rotate-ccw" class="w-6 h-6"></i>
+      </div>
+      <h3 class="font-bold text-base text-studio-indigo mb-1">คืนค่าข้อมูลตัวอย่างเริ่มต้น?</h3>
+      <p class="text-xs text-zinc-500 mb-5">ข้อมูลที่คุณเพิ่มหรือแก้ไขในเครื่องจะถูกแทนที่ด้วยข้อมูลตัวอย่างทั้ง 6 ช่อง กราฟสถิติ และแผนเกษียณ 33.48 ล้านบาท (พ.ศ. 2570–2575)</p>
+      <div class="flex items-center justify-center gap-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 text-xs font-medium text-zinc-600 bg-cream-100 hover:bg-cream-200 rounded-xl">
+          ยกเลิก
+        </button>
+        <button onclick="confirmResetData()" class="px-4 py-2 text-xs font-semibold text-white bg-studio-purple hover:bg-purple-700 rounded-xl">
+          ยืนยันการรีเซ็ต
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cute Floating Mascot Helper (Bottom-Left) -->
+  <div id="cuteMascotHelper" class="fixed bottom-4 left-4 z-30 flex items-end gap-2 no-print">
+    <button
+      type="button"
+      onclick="cycleCuteMascotQuote()"
+      title="คลิกเพื่อรับกำลังใจประจำวัน!"
+      class="w-15 h-15 w-[60px] h-[60px] rounded-full bg-gradient-to-br from-purple-200 via-white to-amber-100 p-1 shadow-xl border-2 border-purple-300 cute-float hover:scale-110 transition-transform cursor-pointer relative"
+    >
+      <img src="assets/mascot.jpg" alt="DAILY QUEEN" class="w-full h-full object-cover object-top rounded-full" />
+      <span class="absolute -top-1 -right-1 text-xs cute-twinkle">🌙</span>
+    </button>
+    <div id="cuteMascotBubble" class="hidden sm:flex items-center gap-2 bg-white/95 backdrop-blur-sm border-2 border-purple-200 rounded-2xl rounded-bl-sm px-3.5 py-2 shadow-lg max-w-[240px]">
+      <span id="cuteMascotText" class="text-[11px] font-bold text-studio-indigo leading-snug">สู้ๆ นะควีน! คืนนี้แสงจันทร์เป็นใจ งานปังแน่นอน 🌙🦋</span>
+      <button type="button" onclick="hideCuteMascotBubble()" class="text-zinc-400 hover:text-purple-600 text-xs font-bold shrink-0">✕</button>
+    </div>
+  </div>
+
+  <!-- Full-Screen Login Gate Overlay (Owner + Member Login) -->
+  <div id="authLoginOverlay" class="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-gradient-to-br from-[#211B33] via-[#3F2C66] to-[#7B5AB8] no-print">
+    <div class="w-full max-w-md bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-7 shadow-2xl border-2 border-purple-200 modal-card-anim relative overflow-hidden">
+      <span class="pointer-events-none select-none absolute top-3 right-5 text-2xl opacity-75 cute-twinkle">🌙</span>
+      <span class="pointer-events-none select-none absolute bottom-3 left-5 text-xl opacity-55 cute-float-slow">🦋</span>
+
+      <div class="text-center mb-5">
+        <div class="w-20 h-20 mx-auto rounded-3xl mascot-frame p-1 mb-3 cute-float">
+          <img src="assets/mascot.jpg" alt="DAILY QUEEN" class="w-full h-full object-cover object-top rounded-[20px]" />
+        </div>
+        <h2 class="text-xl font-extrabold text-studio-indigo">
+          Creator Studio <span class="text-studio-purple">DAILY QUEEN</span> 🌙
+        </h2>
+        <p class="text-xs text-zinc-500 mt-0.5">กรุณาเข้าสู่ระบบก่อนใช้งานสตูดิโอ</p>
+      </div>
+
+      <!-- Role Switcher -->
+      <div class="grid grid-cols-2 gap-1.5 bg-cream-100 p-1 rounded-2xl border border-cream-200 mb-4">
+        <button
+          type="button"
+          id="loginModeOwnerBtn"
+          onclick="setLoginMode('owner')"
+          class="py-2 rounded-xl text-xs font-extrabold transition-all bg-studio-purple text-white shadow-xs"
+        >👑 เจ้าของ (Owner)</button>
+        <button
+          type="button"
+          id="loginModeMemberBtn"
+          onclick="setLoginMode('member')"
+          class="py-2 rounded-xl text-xs font-extrabold transition-all text-zinc-600 hover:bg-white"
+        >👥 สมาชิก (Member)</button>
+      </div>
+
+      <form onsubmit="handleAuthLoginSubmit(event)" class="space-y-3.5">
+        <div id="loginMemberNameGroup" class="hidden">
+          <label class="block text-xs font-bold text-studio-indigo mb-1">ชื่อสมาชิก (Username)</label>
+          <input
+            type="text"
+            id="loginUsernameInput"
+            autocomplete="username"
+            placeholder="กรอกชื่อสมาชิกที่เจ้าของตั้งไว้..."
+            class="w-full px-3.5 py-2.5 bg-cream-50 border border-cream-200 rounded-xl text-sm font-medium focus:outline-none focus:border-studio-purple"
+          />
+          <div id="loginQuickMemberList" class="flex flex-wrap gap-1.5 mt-2"></div>
+        </div>
+
+        <div>
+          <label id="loginPinLabel" class="block text-xs font-bold text-studio-indigo mb-1">รหัสผ่านเจ้าของ (ตั้งต้น: 1234)</label>
+          <input
+            type="password"
+            id="loginPinInput"
+            required
+            autocomplete="current-password"
+            placeholder="กรอกรหัสผ่าน..."
+            class="w-full px-3.5 py-2.5 bg-cream-50 border border-cream-200 rounded-xl text-sm font-bold tracking-widest focus:outline-none focus:border-studio-purple"
+          />
+        </div>
+
+        <label class="flex items-center gap-2 text-xs text-zinc-600 cursor-pointer select-none">
+          <input type="checkbox" id="loginRememberCheckbox" checked class="studio-checkbox" />
+          <span>จำการเข้าสู่ระบบไว้ในเครื่องนี้</span>
+        </label>
+
+        <p id="loginErrorMsg" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 text-center"></p>
+
+        <button
+          type="submit"
+          class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#231D34] via-studio-purple to-purple-600 hover:opacity-95 text-white text-sm font-extrabold shadow-lg transition-all active:scale-[0.98]"
+        >
+          เข้าสู่ระบบสตูดิโอ ✦
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Member Management & Owner Password (Owner Only) -->
+  <div id="memberManagerModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border-2 border-purple-200 max-h-[90vh] overflow-y-auto modal-card-anim space-y-5">
+      <div class="flex items-center justify-between border-b border-cream-200 pb-3">
+        <div>
+          <h3 class="font-extrabold text-lg text-studio-indigo flex items-center gap-2">
+            <i data-lucide="users" class="w-5 h-5 text-studio-purple"></i>
+            <span>จัดการสมาชิก & รหัสผ่าน (เฉพาะเจ้าของ)</span>
+          </h3>
+          <p class="text-[11px] text-zinc-500 mt-0.5">
+            สมาชิกเข้าใช้ได้เฉพาะ: <strong>สตูดิโอ • พร้อมโพสต์เผยแพร่ • สถิติ & PDF</strong> (ไม่สามารถเข้าหน้าแผนเกษียณได้)
+          </p>
+        </div>
+        <button onclick="closeMemberManagerModal()" class="text-zinc-400 hover:text-zinc-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Add New Member Form -->
+      <form onsubmit="handleAddMemberSubmit(event)" class="bg-purple-50/70 p-4 rounded-2xl border border-purple-200 space-y-3">
+        <h4 class="text-xs font-extrabold text-studio-indigo">+ เพิ่มสมาชิกใหม่</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <input
+            type="text"
+            id="newMemberDisplayName"
+            required
+            placeholder="ชื่อเล่น เช่น แอดมินมิน"
+            class="px-3 py-2 bg-white border border-purple-200 rounded-xl text-xs font-medium focus:outline-none focus:border-studio-purple"
+          />
+          <input
+            type="text"
+            id="newMemberUsername"
+            required
+            placeholder="ชื่อล็อกอิน เช่น min"
+            class="px-3 py-2 bg-white border border-purple-200 rounded-xl text-xs font-bold focus:outline-none focus:border-studio-purple"
+          />
+          <input
+            type="text"
+            id="newMemberPin"
+            required
+            placeholder="รหัสผ่าน เช่น 5678"
+            class="px-3 py-2 bg-white border border-purple-200 rounded-xl text-xs font-bold focus:outline-none focus:border-studio-purple"
+          />
+        </div>
+        <div class="flex justify-end">
+          <button type="submit" class="px-4 py-2 rounded-xl bg-studio-purple hover:bg-purple-700 text-white text-xs font-extrabold shadow-xs">
+            + บันทึกเพิ่มสมาชิก
+          </button>
+        </div>
+      </form>
+
+      <!-- Existing Members List -->
+      <div class="space-y-2">
+        <h4 class="text-xs font-extrabold text-studio-indigo">รายชื่อสมาชิกทั้งหมด (<span id="memberCountLabel">0</span> คน)</h4>
+        <div id="memberListContainer" class="space-y-2">
+          <!-- Populated by auth.js -->
+        </div>
+      </div>
+
+      <!-- Owner Password Change -->
+      <form onsubmit="handleChangeOwnerPin(event)" class="bg-cream-50 p-4 rounded-2xl border border-cream-200 space-y-2.5">
+        <h4 class="text-xs font-extrabold text-studio-indigo">👑 เปลี่ยนรหัสผ่านเจ้าของ (Owner PIN)</h4>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <input
+            type="text"
+            id="newOwnerPinInput"
+            required
+            placeholder="กรอกรหัสผ่านเจ้าของใหม่..."
+            class="flex-1 px-3 py-2 bg-white border border-cream-200 rounded-xl text-xs font-bold focus:outline-none focus:border-studio-purple"
+          />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-studio-black hover:bg-zinc-800 text-amber-300 text-xs font-extrabold">
+            อัปเดตรหัสเจ้าของ
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Member Self-Service Change Password -->
+  <div id="memberChangePinModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-2 border-purple-200 modal-card-anim space-y-4">
+      <div class="flex items-center justify-between border-b border-cream-200 pb-3">
+        <div>
+          <h3 class="font-extrabold text-base text-studio-indigo flex items-center gap-2">
+            <i data-lucide="key-round" class="w-4 h-4 text-studio-purple"></i>
+            <span>เปลี่ยนรหัสผ่านของฉัน</span>
+          </h3>
+          <p id="memberChangePinSubtitle" class="text-[11px] text-zinc-500 mt-0.5"></p>
+        </div>
+        <button onclick="closeMemberChangePinModal()" class="text-zinc-400 hover:text-zinc-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleMemberSelfChangePin(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-zinc-600 mb-1">รหัสผ่านปัจจุบัน</label>
+          <input
+            type="password"
+            id="memberCurrentPinInput"
+            required
+            placeholder="กรอกรหัสผ่านเดิม..."
+            class="w-full px-3.5 py-2 bg-cream-50 border border-cream-200 rounded-xl text-sm focus:outline-none focus:border-studio-purple"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-zinc-600 mb-1">รหัสผ่านใหม่ (อย่างน้อย 4 ตัว)</label>
+          <input
+            type="password"
+            id="memberNewPinInput"
+            required
+            placeholder="กรอกรหัสผ่านใหม่..."
+            class="w-full px-3.5 py-2 bg-cream-50 border border-cream-200 rounded-xl text-sm focus:outline-none focus:border-studio-purple"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-zinc-600 mb-1">ยืนยันรหัสผ่านใหม่</label>
+          <input
+            type="password"
+            id="memberConfirmPinInput"
+            required
+            placeholder="กรอกรหัสผ่านใหม่อีกครั้ง..."
+            class="w-full px-3.5 py-2 bg-cream-50 border border-cream-200 rounded-xl text-sm focus:outline-none focus:border-studio-purple"
+          />
+        </div>
+
+        <p id="memberChangePinError" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 text-center"></p>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="closeMemberChangePinModal()" class="px-4 py-2 text-xs font-bold text-zinc-600 hover:bg-cream-100 rounded-xl">
+            ยกเลิก
+          </button>
+          <button type="submit" class="px-5 py-2 bg-studio-purple hover:bg-purple-700 text-white text-xs font-extrabold rounded-xl shadow-xs">
+            บันทึกรหัสผ่านใหม่
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Image Library Picker (Reusable across Studio, Cover & Photo Editor) -->
+  <div id="imageLibraryPickerModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-5 sm:p-6 shadow-2xl border-2 border-purple-200 max-h-[88vh] flex flex-col gap-4 modal-card-anim">
+      <div class="flex items-center justify-between border-b border-cream-200 pb-3">
+        <div>
+          <h3 class="font-extrabold text-base sm:text-lg text-studio-indigo flex items-center gap-2">
+            <span>🖼️</span>
+            <span id="imgPickerModalTitle">เลือกรูปภาพจากคลังของฉัน</span>
+          </h3>
+          <p class="text-[11px] text-zinc-500 mt-0.5">คลิกที่รูปที่ต้องการเพื่อนำไปใช้งานได้ทันที</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="cursor-pointer inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-studio-purple hover:bg-purple-700 text-white text-xs font-bold">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            <span>+ เพิ่มรูปเข้าคลัง</span>
+            <input type="file" accept="image/*" multiple onchange="handleUploadInsidePicker(event)" class="hidden" />
+          </label>
+          <button type="button" onclick="closeImageLibraryPicker()" class="text-zinc-400 hover:text-zinc-700 p-1">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <input
+          type="text"
+          id="imgPickerSearchInput"
+          oninput="renderImageLibraryPickerGrid()"
+          placeholder="🔍 ค้นหาชื่อรูปในคลัง..."
+          class="flex-1 px-3.5 py-2 rounded-xl bg-cream-50 border border-cream-200 text-xs focus:outline-none focus:border-studio-purple"
+        />
+        <div id="imgPickerTagFilters" class="flex flex-wrap gap-1"></div>
+      </div>
+
+      <div id="imgPickerGrid" class="flex-1 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 pr-1 min-h-[200px]">
+        <!-- Populated by image-studio.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Cross-Device Cloud Sync (Firebase Realtime DB / Firestore) -->
+  <div id="cloudSyncModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border-2 border-purple-200 max-h-[90vh] overflow-y-auto modal-card-anim space-y-4">
+      <div class="flex items-center justify-between border-b border-cream-200 pb-3">
+        <div>
+          <h3 class="font-extrabold text-base sm:text-lg text-studio-indigo flex items-center gap-2">
+            <span>☁️</span>
+            <span>ซิงก์ข้อมูลข้ามทุกอุปกรณ์ (มือถือ • แท็บเล็ต • คอม)</span>
+          </h3>
+          <p class="text-[11px] text-zinc-500 mt-0.5">แก้ไขจากเครื่องไหน ข้อมูลสมาชิก โปรเจกต์ และสถิติจะอัปเดตตรงกันทุกเครื่อง</p>
+        </div>
+        <button type="button" onclick="closeCloudSyncModal()" class="text-zinc-400 hover:text-zinc-700 p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="cloudSyncStateBanner" class="rounded-2xl p-3.5 border text-xs font-bold"></div>
+
+      <form onsubmit="handleSaveCloudSyncConfig(event)" class="space-y-3 bg-purple-50/70 p-4 rounded-2xl border border-purple-200">
+        <div>
+          <label class="block text-xs font-extrabold text-studio-indigo mb-1">Firebase Realtime Database URL (ฟรี)</label>
+          <input
+            type="url"
+            id="cloudDbUrlInput"
+            placeholder="https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app"
+            class="w-full px-3 py-2 rounded-xl bg-white border border-purple-200 text-xs font-mono focus:outline-none focus:border-studio-purple"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-studio-indigo mb-1">รหัสห้องซิงก์ร่วมกัน (Workspace Sync Code)</label>
+          <input
+            type="text"
+            id="cloudRoomIdInput"
+            placeholder="daily-queen-studio"
+            class="w-full px-3 py-2 rounded-xl bg-white border border-purple-200 text-xs font-bold focus:outline-none focus:border-studio-purple"
+          />
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button type="button" onclick="copyCloudConnectLink()" class="px-3 py-2 rounded-xl bg-amber-300 hover:bg-amber-200 text-studio-black text-xs font-extrabold">
+            🔗 ก๊อปลิงก์เชื่อมอุปกรณ์อื่น
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="pullFromCloudNow()" class="px-3 py-2 rounded-xl bg-white hover:bg-purple-100 border border-purple-200 text-xs font-bold text-studio-indigo">
+              ⬇️ ดึงล่าสุด
+            </button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-studio-purple hover:bg-purple-700 text-white text-xs font-extrabold shadow-xs">
+              ☁️ เชื่อมต่อ & ซิงก์เลย
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <div class="bg-cream-50 rounded-2xl p-3.5 border border-cream-200 text-[11px] text-zinc-600 space-y-1 leading-relaxed">
+        <p class="font-extrabold text-studio-indigo">📱 วิธีใช้ข้ามทุกอุปกรณ์ (โน้ตบุ๊ก / มือถือ / แท็บเล็ต):</p>
+        <p>1. ใส่ URL ของ Firebase Realtime Database แล้วกด <strong>เชื่อมต่อ & ซิงก์เลย</strong></p>
+        <p>2. กด <strong>🔗 ก๊อปลิงก์เชื่อมอุปกรณ์อื่น</strong> ส่งเข้า LINE / มือถือ / แท็บเล็ต หรือให้สมาชิกเปิดครั้งเดียว</p>
+        <p>3. หลังจากนั้นทุกเครื่องจะซิงก์บัญชีสมาชิก รหัสผ่าน โปรเจกต์ และสถิติตรงกันอัตโนมัติทุกครั้งที่กดบันทึก!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastNotification" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-studio-black text-white px-4 py-2.5 rounded-full shadow-xl border border-purple-400/40 flex items-center gap-2 text-xs font-medium toast-anim no-print">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastMessage">คัดลอกเรียบร้อยแล้ว!</span>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="studio-tools.js"></script>
+  <script src="image-studio.js"></script>
+  <script src="auth.js"></script>
+  <script src="cloud-sync.js"></script>
+</body>
+</html>
