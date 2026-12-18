@@ -119,7 +119,9 @@ function normalizeSlipsObject(obj) {
       slipImage: val.slipImage || '',
       status: val.status || 'pending',
       createdAt: Number(val.createdAt) || 0,
-      ledgerRecorded: Boolean(val.ledgerRecorded)
+      ledgerRecorded: Boolean(val.ledgerRecorded),
+      createdMemberUsername: val.createdMemberUsername || '',
+      createdMemberPin: val.createdMemberPin || ''
     }))
     .sort((a, b) => b.createdAt - a.createdAt);
 }
@@ -335,6 +337,11 @@ function renderSlipInboxList() {
           ${s.note ? `<p class="text-xs text-zinc-600 bg-cream-50 rounded-xl px-2.5 py-1.5 border border-cream-200">📝 ${escapeHtml(s.note)}</p>` : ''}
 
           <div class="flex flex-wrap items-center gap-1.5 pt-1.5">
+            ${isOwner && !s.createdMemberUsername ? `
+              <button type="button" onclick="verifySlipAndCreateMember('${escapeHtml(s.id)}')" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-studio-purple to-purple-700 hover:opacity-95 text-white text-xs font-extrabold shadow-xs">
+                ✨ ยืนยันสลิป & สร้างรหัสสมาชิกเลย
+              </button>
+            ` : ''}
             ${s.status !== 'verified' ? `
               <button type="button" onclick="updateSlipStatus('${escapeHtml(s.id)}', 'verified')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs">
                 ✅ ยืนยันรับยอด
@@ -355,6 +362,19 @@ function renderSlipInboxList() {
               🗑️ ลบ
             </button>
           </div>
+          ${s.createdMemberUsername ? `
+            <div class="mt-2 p-2.5 rounded-xl bg-purple-50 border border-purple-200 flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs text-studio-indigo">
+                <span class="font-extrabold text-studio-purple">🎉 สร้างรหัสสมาชิกแล้ว:</span>
+                <span class="font-mono font-bold ml-1">ผู้ใช้: ${escapeHtml(s.createdMemberUsername)}</span>
+                <span class="mx-1 text-zinc-400">|</span>
+                <span class="font-mono font-bold">รหัสผ่าน: ${escapeHtml(s.createdMemberPin)}</span>
+              </div>
+              <button type="button" onclick="copySlipMemberWelcomeMessage('${escapeHtml(s.id)}')" class="px-3 py-1.5 rounded-xl bg-amber-300 hover:bg-amber-200 text-studio-black text-xs font-extrabold shadow-xs">
+                📋 ก๊อปข้อความส่งลูกค้า
+              </button>
+            </div>
+          ` : ''}
         </div>
       </div>
     `;
@@ -444,6 +464,108 @@ async function deleteSlipItem(slipId) {
   } catch (e) {
     showToast('ลบไม่สำเร็จ กรุณาลองใหม่');
   }
+}
+
+// =========================================================================
+// 1-CLICK: VERIFY SLIP + CREATE MEMBER ACCOUNT + COPY WELCOME MESSAGE
+// =========================================================================
+function buildMemberWelcomeText(displayName, username, pin) {
+  const appUrl = window.location.origin + window.location.pathname;
+  return [
+    `🎉 ยืนยันการโอนเงินเรียบร้อยแล้วค่ะ คุณ${displayName}!`,
+    `ยินดีต้อนรับเข้าสู่ Creator Studio DAILY QUEEN 🌙✨`,
+    ``,
+    `🌐 ลิงก์เข้าใช้งาน (เปิดได้ทั้งมือถือ แท็บเล็ต และคอม):`,
+    appUrl,
+    ``,
+    `👤 ชื่อผู้ใช้ (แท็บ "สมาชิก"): ${username}`,
+    `🔑 รหัสผ่านเข้าใช้งาน: ${pin}`,
+    ``,
+    `💡 วิธีเข้าใช้งาน:`,
+    `1. กดเปิดลิงก์ด้านบน แล้วเลือกแท็บ "สมาชิก"`,
+    `2. กรอกชื่อผู้ใช้และรหัสผ่านด้านบนเพื่อเข้าสู่ระบบ`,
+    `3. สามารถเปลี่ยนรหัสผ่านเองได้หลังเข้าสู่ระบบ และข้อมูลจะซิงก์ตรงกันทุกเครื่องแบบเรียลไทม์ค่ะ ✨`
+  ].join('\n');
+}
+
+function generateUniqueMemberUsername(customerName) {
+  const existing = new Set((authConfig.members || []).map(m => String(m.username || '').toLowerCase()));
+  const asciiBase = String(customerName || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '')
+    .slice(0, 10);
+  const prefix = asciiBase.length >= 3 ? asciiBase : 'dq';
+  for (let i = 0; i < 30; i++) {
+    const suffix = String(Math.floor(100 + Math.random() * 900));
+    const candidate = `${prefix}${suffix}`;
+    if (!existing.has(candidate)) return candidate;
+  }
+  return `dq${Date.now().toString().slice(-5)}`;
+}
+
+function generateEasyMemberPin() {
+  return String(Math.floor(100000 + Math.random() * 900000));
+}
+
+async function verifySlipAndCreateMember(slipId) {
+  if (typeof isOwnerUser !== 'function' || !isOwnerUser()) {
+    showToast('เฉพาะเจ้าของเท่านั้นที่สร้างรหัสสมาชิกได้');
+    return;
+  }
+  const slip = slipList.find(s => s.id === slipId);
+  if (!slip) return;
+
+  const displayName = (slip.customerName || 'ลูกค้า VIP').trim();
+  const username = generateUniqueMemberUsername(displayName);
+  const pin = generateEasyMemberPin();
+
+  // 1. Add member to authConfig and sync to cloud immediately
+  if (!Array.isArray(authConfig.members)) authConfig.members = [];
+  const newMember = {
+    id: 'mem_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    displayName,
+    username,
+    pin,
+    active: true,
+    createdAt: new Date().toISOString()
+  };
+  authConfig.members.push(newMember);
+  if (typeof saveAuthConfig === 'function') saveAuthConfig();
+  if (typeof pushAuthToCloud === 'function') await pushAuthToCloud();
+
+  // 2. Mark slip verified + store created member credentials on the slip record
+  slip.status = 'verified';
+  slip.createdMemberUsername = username;
+  slip.createdMemberPin = pin;
+
+  if (typeof isCloudSyncEnabled === 'function' && isCloudSyncEnabled()) {
+    const acctId = getCurrentCloudAccountId();
+    try {
+      await fetch(`${cloudSyncCfg.dbUrl}/dq_rooms/${cloudSyncCfg.roomId}/slips/${acctId}/${slipId}.json`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          status: 'verified',
+          createdMemberUsername: username,
+          createdMemberPin: pin
+        })
+      });
+    } catch (e) {}
+  }
+
+  updateSlipUnreadBadge();
+  renderSlipInboxList();
+
+  // 3. Copy ready-to-send welcome message directly to clipboard
+  const msg = buildMemberWelcomeText(displayName, username, pin);
+  copyToClipboard(msg, `✨ ยืนยันสลิป & สร้างรหัส "${username}" แล้ว! คัดลอกข้อความพร้อมส่งให้ลูกค้าในแชทได้เลย`);
+}
+
+function copySlipMemberWelcomeMessage(slipId) {
+  const slip = slipList.find(s => s.id === slipId);
+  if (!slip || !slip.createdMemberUsername) return;
+  const msg = buildMemberWelcomeText(slip.customerName || 'ลูกค้า', slip.createdMemberUsername, slip.createdMemberPin || '');
+  copyToClipboard(msg, `📋 คัดลอกข้อความส่งรหัสให้ "${slip.customerName}" แล้ว! กดวางส่งใน LINE / แชทได้เลย`);
 }
 
 // =========================================================================
