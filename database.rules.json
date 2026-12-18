@@ -1,0 +1,26 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "dq_rooms": {
+      "$roomId": {
+        "auth": {
+          ".read": true,
+          ".write": true
+        },
+        "accounts": {
+          "$accountId": {
+            ".read": true,
+            ".write": true
+          }
+        },
+        "slips": {
+          "$accountId": {
+            ".read": true,
+            ".write": true
+          }
+        }
+      }
+    }
+  }
+}

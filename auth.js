@@ -132,12 +132,25 @@ function showLoginError(msg) {
   errEl.classList.remove('hidden');
 }
 
-function handleAuthLoginSubmit(e) {
+async function handleAuthLoginSubmit(e) {
   e.preventDefault();
   const pin = (document.getElementById('loginPinInput')?.value || '').trim();
   const remember = !!document.getElementById('loginRememberCheckbox')?.checked;
 
+  // Always check cloud for latest members / PIN updates if local check doesn't match
+  const trySyncAuthIfNeeded = async () => {
+    if (typeof isCloudSyncEnabled === 'function' && isCloudSyncEnabled() && typeof pullAuthFromCloud === 'function') {
+      if (typeof resolveWorkingCloudDbUrl === 'function' && !cloudDbReachable) {
+        await resolveWorkingCloudDbUrl();
+      }
+      await pullAuthFromCloud();
+    }
+  };
+
   if (loginMode === 'owner') {
+    if (pin !== String(authConfig.ownerPin)) {
+      await trySyncAuthIfNeeded();
+    }
     if (pin === String(authConfig.ownerPin)) {
       saveSession({
         role: 'owner',
@@ -148,6 +161,8 @@ function handleAuthLoginSubmit(e) {
       hideLoginOverlay();
       if (typeof loadDataForCurrentAccount === 'function') loadDataForCurrentAccount();
       applyRolePermissions();
+      if (typeof startAccountRealtimeStream === 'function') startAccountRealtimeStream();
+      if (typeof startSlipRealtimeStream === 'function') startSlipRealtimeStream();
       showToast('ยินดีต้อนรับกลับเข้าสตูดิโอ 👑 DAILY QUEEN!');
     } else {
       showLoginError('รหัสผ่านเจ้าของไม่ถูกต้อง (รหัสตั้งต้นคือ 1234)');
@@ -161,11 +176,16 @@ function handleAuthLoginSubmit(e) {
     showLoginError('กรุณากรอกชื่อสมาชิกก่อนเข้าสู่ระบบ');
     return;
   }
-  const found = (authConfig.members || []).find(
+  const findMember = () => (authConfig.members || []).find(
     m => m.username.toLowerCase() === uname || m.displayName.toLowerCase() === uname
   );
+  let found = findMember();
+  if (!found || String(found.pin) !== pin) {
+    await trySyncAuthIfNeeded();
+    found = findMember();
+  }
   if (!found) {
-    showLoginError('ไม่พบชื่อสมาชิกนี้ในระบบ');
+    showLoginError('ไม่พบชื่อสมาชิกนี้ในระบบ (หากเจ้าของเพิ่งเพิ่มชื่อ กรุณาตรวจสอบว่าเชื่อมต่อคลาวด์แล้ว)');
     return;
   }
   if (found.active === false) {
@@ -186,6 +206,8 @@ function handleAuthLoginSubmit(e) {
   hideLoginOverlay();
   if (typeof loadDataForCurrentAccount === 'function') loadDataForCurrentAccount();
   applyRolePermissions();
+  if (typeof startAccountRealtimeStream === 'function') startAccountRealtimeStream();
+  if (typeof startSlipRealtimeStream === 'function') startSlipRealtimeStream();
   showToast(`เข้าสู่ระบบสมาชิก "${found.displayName}" เรียบร้อย!`);
 }
 
@@ -234,6 +256,8 @@ function applyRolePermissions() {
 function handleLogoutClick() {
   const doLogout = () => {
     clearSession();
+    if (typeof stopRealtimeStreams === 'function') stopRealtimeStreams();
+    if (typeof stopSlipRealtimeStream === 'function') stopSlipRealtimeStream();
     showLoginOverlay();
     showToast('ออกจากระบบเรียบร้อยแล้ว');
   };
@@ -514,6 +538,15 @@ function processCrossDeviceMemberInvite() {
 document.addEventListener('DOMContentLoaded', () => {
   loadAuthConfig();
   installRoleTabGuard();
+
+  // If this URL is a Customer Public Slip Submission page (?slip=...), do NOT show the login overlay
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('slip')) {
+      hideLoginOverlay();
+      return;
+    }
+  } catch (e) {}
 
   const invitedMember = processCrossDeviceMemberInvite();
   if (invitedMember) {

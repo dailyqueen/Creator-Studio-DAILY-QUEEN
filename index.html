@@ -205,6 +205,17 @@
         </label>
 
         <button
+          id="slipInboxHeaderBtn"
+          onclick="openSlipInboxModal()"
+          title="กล่องรับสลิปลูกค้าเรียลไทม์ประจำรหัสของคุณ"
+          class="relative inline-flex items-center gap-1 px-2.5 py-2 text-xs font-extrabold text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-300 rounded-xl transition-colors whitespace-nowrap"
+        >
+          <span>💸</span>
+          <span>สลิป</span>
+          <span id="slipUnreadBadge" class="hidden absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold flex items-center justify-center shadow-sm animate-bounce">0</span>
+        </button>
+
+        <button
           id="cloudSyncStatusBtn"
           onclick="openCloudSyncModal()"
           title="ซิงก์ข้อมูลข้ามทุกอุปกรณ์ (โน้ตบุ๊ก / มือถือ / แท็บเล็ต)"
@@ -993,6 +1004,183 @@
     </div>
   </div>
 
+  <!-- Real-Time Incoming Customer Slip Popup Alert -->
+  <div id="realtimeSlipAlertPopup" class="hidden fixed top-5 right-5 z-[70] max-w-sm w-[92vw] bg-white rounded-3xl shadow-2xl border-2 border-amber-400 p-4 no-print modal-card-anim">
+    <div class="flex items-start gap-3">
+      <img id="rtSlipAlertThumb" src="" alt="สลิปใหม่" class="hidden w-14 h-16 rounded-xl object-cover border border-amber-200 shrink-0" />
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-rose-600 animate-pulse">🔔 มีสลิปลูกค้าเข้าใหม่!</span>
+          <button type="button" onclick="dismissRealtimeSlipAlert()" class="text-zinc-400 hover:text-zinc-700 text-xs font-bold">✕</button>
+        </div>
+        <p id="rtSlipAlertCustomer" class="text-sm font-extrabold text-studio-indigo truncate mt-0.5">ลูกค้า</p>
+        <p id="rtSlipAlertOrder" class="text-xs text-zinc-600 truncate">รายการ</p>
+        <div class="flex items-center justify-between mt-2">
+          <span id="rtSlipAlertAmount" class="text-base font-extrabold text-emerald-700">฿0</span>
+          <button type="button" onclick="openSlipInboxModal()" class="px-3 py-1.5 rounded-xl bg-studio-purple hover:bg-purple-700 text-white text-xs font-extrabold shadow-xs">
+            เปิดดูสลิปเลย
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Per-Account Real-Time Customer Slip Inbox -->
+  <div id="slipInboxModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-5 sm:p-6 shadow-2xl border-2 border-amber-300 max-h-[92vh] flex flex-col gap-4 modal-card-anim">
+      <div class="flex items-center justify-between border-b border-cream-200 pb-3">
+        <div>
+          <h3 class="font-extrabold text-base sm:text-lg text-studio-indigo flex items-center gap-2">
+            <span>💸</span>
+            <span>กล่องรับสลิปลูกค้าเรียลไทม์</span>
+          </h3>
+          <p class="text-xs text-zinc-500 mt-0.5">
+            บัญชีของคุณ: <strong id="slipInboxAccountLabel" class="text-studio-purple">👑 เจ้าของ</strong> • สลิปจะเด้งเข้าเฉพาะรหัสของคุณเท่านั้น
+          </p>
+        </div>
+        <button type="button" onclick="closeSlipInboxModal()" class="text-zinc-400 hover:text-zinc-700 p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Personal Customer Slip Link Box -->
+      <div class="bg-gradient-to-r from-amber-50 to-purple-50 rounded-2xl p-3.5 border border-amber-200 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="text-xs font-extrabold text-studio-indigo">🔗 ลิงก์หน้าส่งสลิปประจำรหัสของคุณ (ส่งให้ลูกค้าทาง LINE / แชท / เพจ)</p>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="copyPersonalSlipLink()" class="px-3 py-1.5 rounded-xl bg-studio-purple hover:bg-purple-700 text-white text-xs font-extrabold shadow-xs">
+              📋 คัดลอกลิงก์ส่งลูกค้า
+            </button>
+            <button type="button" onclick="openPersonalSlipPreview()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold">
+              🔗 เปิดดูหน้าลูกค้า
+            </button>
+          </div>
+        </div>
+        <input
+          type="text"
+          id="personalSlipLinkInput"
+          readonly
+          onclick="this.select()"
+          class="w-full px-3 py-2 rounded-xl bg-white border border-purple-200 text-xs font-mono text-zinc-700 focus:outline-none"
+        />
+      </div>
+
+      <!-- Summary KPI Row -->
+      <div class="grid grid-cols-3 gap-2.5">
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3">
+          <div class="text-[11px] font-bold text-amber-800">⏳ รอตรวจสอบ</div>
+          <div id="slipKpiPending" class="text-sm sm:text-base font-extrabold text-amber-900 mt-0.5">0 ใบ</div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
+          <div class="text-[11px] font-bold text-emerald-800">✅ ยืนยันรับยอดแล้ว</div>
+          <div id="slipKpiVerified" class="text-sm sm:text-base font-extrabold text-emerald-900 mt-0.5">0 ใบ</div>
+        </div>
+        <div class="bg-purple-50 border border-purple-200 rounded-2xl p-3">
+          <div class="text-[11px] font-bold text-studio-indigo">📥 สลิปทั้งหมด</div>
+          <div id="slipKpiTotal" class="text-sm sm:text-base font-extrabold text-studio-purple mt-0.5">0 ใบ</div>
+        </div>
+      </div>
+
+      <!-- Filter Pills + Refresh -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div id="slipFilterPills" class="flex flex-wrap gap-1.5"></div>
+        <button type="button" onclick="pullSlipsNow(true).then(() => { renderSlipInboxList(); showToast('รีเฟรชรายการสลิปล่าสุดแล้ว'); })" class="px-3 py-1.5 rounded-xl bg-cream-100 hover:bg-purple-50 border border-cream-200 text-xs font-bold text-studio-indigo">
+          🔄 รีเฟรชสลิป
+        </button>
+      </div>
+
+      <!-- Slip Cards Container -->
+      <div id="slipInboxList" class="flex-1 overflow-y-auto space-y-3 pr-1 min-h-[180px]"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Full-Size Slip Lightbox -->
+  <div id="slipLightboxModal" onclick="closeSlipLightbox()" class="hidden fixed inset-0 z-[80] bg-black/80 backdrop-blur-xs flex flex-col items-center justify-center p-4 no-print">
+    <div onclick="event.stopPropagation()" class="max-w-lg w-full bg-white rounded-3xl p-4 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between">
+        <p id="slipLightboxCaption" class="text-xs font-extrabold text-studio-indigo truncate pr-2">รูปสลิปโอนเงิน</p>
+        <button type="button" onclick="closeSlipLightbox()" class="px-2.5 py-1 rounded-xl bg-cream-100 hover:bg-rose-100 text-xs font-bold text-zinc-700">ปิด ✕</button>
+      </div>
+      <img id="slipLightboxImage" src="" alt="สลิปเต็ม" class="w-full max-h-[75vh] object-contain rounded-2xl bg-cream-50 border border-cream-200" />
+    </div>
+  </div>
+
+  <!-- Customer Public Slip Submission Page (?slip=<acctId>&name=<displayName>) -->
+  <div id="customerSlipPublicPage" class="hidden min-h-screen w-full py-8 px-4 flex items-center justify-center">
+    <div class="max-w-md w-full space-y-4">
+      <div class="bg-white/95 rounded-3xl shadow-2xl border-2 border-purple-200 p-6 space-y-4" id="custSlipFormCard">
+        <div class="text-center space-y-2">
+          <img src="assets/mascot.jpg" alt="DAILY QUEEN" class="w-16 h-16 rounded-2xl mx-auto object-cover border-2 border-amber-300 shadow-sm" />
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-purple-100 text-studio-purple text-xs font-extrabold">🌙 DAILY QUEEN • แจ้งโอนเงิน</span>
+            <h1 class="text-xl font-extrabold text-studio-indigo mt-1.5">💸 ส่งสลิปยืนยันการโอนเงิน</h1>
+            <p class="text-xs text-zinc-600 mt-1">ส่งตรงเข้าหลังบ้านของ: <strong id="custSlipRecipientName" class="text-studio-purple">DAILY QUEEN</strong></p>
+          </div>
+        </div>
+
+        <div id="custSlipErrorBox" class="hidden rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold p-3"></div>
+
+        <form id="custSlipForm" onsubmit="handleCustomerSlipFormSubmit(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-extrabold text-studio-indigo mb-1">ชื่อลูกค้า / ชื่อไลน์ *</label>
+            <input type="text" id="custSlipNameInput" required placeholder="เช่น คุณพลอย / @ploy_line" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-purple-200 text-sm focus:outline-none focus:border-studio-purple" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-studio-indigo mb-1">รายการสั่งซื้อ / สินค้า / แพ็กเกจ *</label>
+            <input type="text" id="custSlipOrderInput" required placeholder="เช่น อีบุ๊กชุดพิเศษ / จ้างทำคลิป / แพ็กเกจ VIP" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-purple-200 text-sm focus:outline-none focus:border-studio-purple" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-extrabold text-studio-indigo mb-1">ยอดโอน (บาท) *</label>
+              <input type="number" step="0.01" min="1" id="custSlipAmountInput" required placeholder="เช่น 590" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-purple-200 text-sm font-bold text-emerald-700 focus:outline-none focus:border-studio-purple" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-studio-indigo mb-1">วันที่ & เวลาโอน</label>
+              <input type="text" id="custSlipTimeInput" placeholder="2026-12-18 12:00" class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-purple-200 text-xs focus:outline-none focus:border-studio-purple" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-studio-indigo mb-1">แนบรูปสลิปโอนเงิน *</label>
+            <label class="cursor-pointer block rounded-2xl border-2 border-dashed border-purple-300 hover:border-studio-purple bg-purple-50/50 p-4 text-center transition-all">
+              <div id="custSlipUploadPlaceholder" class="space-y-1">
+                <div class="text-2xl">📸</div>
+                <p class="text-xs font-extrabold text-studio-indigo">กดเพื่อเลือกรูปสลิปจากมือถือ / คอม</p>
+                <p class="text-[11px] text-zinc-500">รองรับไฟล์ภาพ JPG, PNG (ย่อขนาดอัตโนมัติส่งไว)</p>
+              </div>
+              <img id="custSlipPreviewImg" src="" alt="ตัวอย่างสลิป" class="hidden mx-auto max-h-60 rounded-xl object-contain shadow-xs" />
+              <input type="file" accept="image/*" onchange="handleCustomerSlipFileChange(event)" class="hidden" />
+            </label>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-studio-indigo mb-1">หมายเหตุ / เบอร์โทรติดต่อกลับ (ไม่บังคับ)</label>
+            <input type="text" id="custSlipNoteInput" placeholder="เช่น ส่งไฟล์ให้ทางแชทไลน์นี้นะคะ" class="w-full px-3.5 py-2 rounded-xl bg-cream-50 border border-purple-200 text-xs focus:outline-none focus:border-studio-purple" />
+          </div>
+
+          <button type="submit" id="custSlipSubmitBtn" class="w-full py-3 rounded-2xl bg-gradient-to-r from-studio-purple to-purple-700 hover:opacity-95 text-white text-sm font-extrabold shadow-md transition-all">
+            📤 ส่งสลิปแจ้งโอนเงิน
+          </button>
+        </form>
+      </div>
+
+      <!-- Success Receipt Card -->
+      <div id="custSlipSuccessCard" class="hidden bg-white/95 rounded-3xl shadow-2xl border-2 border-emerald-300 p-6 text-center space-y-4">
+        <div class="text-5xl">✅</div>
+        <div>
+          <h2 class="text-lg font-extrabold text-emerald-800">ส่งสลิปเรียบร้อยแล้ว!</h2>
+          <p class="text-xs text-zinc-600 mt-1">ระบบได้แจ้งเตือนเข้าหลังบ้านแบบเรียลไทม์แล้ว ขอบคุณที่ใช้บริการครับ 🌙✨</p>
+        </div>
+        <div id="custSlipSuccessSummary" class="text-left bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 text-xs text-emerald-950 space-y-1"></div>
+        <button type="button" onclick="resetCustomerSlipForm()" class="w-full py-2.5 rounded-2xl bg-studio-purple hover:bg-purple-700 text-white text-xs font-extrabold">
+          ➕ ส่งสลิปรายการถัดไป
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toastNotification" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-studio-black text-white px-4 py-2.5 rounded-full shadow-xl border border-purple-400/40 flex items-center gap-2 text-xs font-medium toast-anim no-print">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
@@ -1004,5 +1192,6 @@
   <script src="image-studio.js"></script>
   <script src="auth.js"></script>
   <script src="cloud-sync.js"></script>
+  <script src="slip-inbox.js"></script>
 </body>
 </html>
